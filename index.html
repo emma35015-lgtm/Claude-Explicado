@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude · Automatiza tu Negocio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiempos+Headline:wght@400;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --clay: #c96a3a;
+      --warm-dark: #1a1410;
+      --sand: #e8dcc8;
+      --claude-orange: #d97742;
+      --claude-orange-light: #f0a070;
+      --muted: #8a7d6e;
+      --card-bg: #faf7f2;
+      --accent-green: #5a7a5a;
+    }
+
+```
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--warm-dark);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 3rem;
+  background: rgba(245, 240, 232, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201, 106, 58, 0.15);
+}
+
+.nav-logo {
+  font-family: 'Tiempos Headline', serif;
+  font-size: 1.3rem;
+  color: var(--warm-dark);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.nav-logo span { color: var(--claude-orange); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--claude-orange); }
+
+.nav-cta {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.btn-nav {
+  text-decoration: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-outline {
+  border: 1.5px solid var(--claude-orange);
+  color: var(--claude-orange);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--claude-orange);
+  color: white;
+}
+
+.btn-filled {
+  background: var(--claude-orange);
+  color: white;
+  border: 1.5px solid var(--claude-orange);
+}
+
+.btn-filled:hover {
+  background: var(--clay);
+  border-color: var(--clay);
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--claude-orange);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-title {
+  font-family: 'Tiempos Headline', serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--warm-dark);
+  max-width: 900px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--claude-orange);
+}
+
+.hero-sub {
+  margin-top: 1.8rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 560px;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.btn-hero-primary {
+  text-decoration: none;
+  padding: 0.85rem 2rem;
+  background: var(--claude-orange);
+  color: white;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  border: 2px solid var(--claude-orange);
+}
+
+.btn-hero-primary:hover {
+  background: var(--clay);
+  border-color: var(--clay);
+  transform: translateY(-2px);
+}
+
+.btn-hero-secondary {
+  text-decoration: none;
+  padding: 0.85rem 2rem;
+  border: 2px solid var(--warm-dark);
+  color: var(--warm-dark);
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-hero-secondary:hover {
+  background: var(--warm-dark);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+/* floating orb decoration */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(217,119,66,0.18) 0%, transparent 70%);
+  top: 10%; right: -10%;
+}
+
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,106,58,0.12) 0%, transparent 70%);
+  bottom: 5%; left: -8%;
+}
+
+/* ── SECTIONS ── */
+section {
+  padding: 5rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--claude-orange);
+  margin-bottom: 0.8rem;
+}
+
+.section-title {
+  font-family: 'Tiempos Headline', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--warm-dark);
+  margin-bottom: 1rem;
+}
+
+.section-title em { font-style: italic; color: var(--claude-orange); }
+
+.section-body {
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 1rem;
+  max-width: 640px;
+  margin-bottom: 3rem;
+}
+
+/* ── FEATURE GRID ── */
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.feat-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(201,106,58,0.15);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.feat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--claude-orange), var(--claude-orange-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.feat-card:hover::before { transform: scaleX(1); }
+
+.feat-card:hover {
+  border-color: rgba(201,106,58,0.35);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(201,106,58,0.1);
+}
+
+.feat-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.feat-title {
+  font-family: 'Tiempos Headline', serif;
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+  color: var(--warm-dark);
+}
+
+.feat-desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ── DIVIDER ── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,106,58,0.25), transparent);
+  margin: 1rem auto;
+}
+
+/* ── VIDEO SECTION ── */
+.video-section {
+  background: var(--warm-dark);
+  padding: 5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(217,119,66,0.15) 0%, transparent 65%);
+}
+
+.video-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.video-inner .section-label { color: var(--claude-orange-light); }
+
+.video-inner .section-title { color: var(--cream); }
+
+.video-inner .section-body { color: rgba(245,240,232,0.55); }
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.video-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(217,119,66,0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+
+.video-card:hover {
+  border-color: rgba(217,119,66,0.5);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 50px rgba(0,0,0,0.3);
+}
+
+.video-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: rgba(217,119,66,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-thumb-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(217,119,66,0.15), rgba(26,20,16,0.8));
+}
+
+.play-btn {
+  width: 56px;
+  height: 56px;
+  background: var(--claude-orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  transition: all 0.2s;
+}
+
+.video-card:hover .play-btn {
+  background: var(--claude-orange-light);
+  transform: scale(1.1);
+}
+
+.play-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: white;
+  margin-left: 3px;
+}
+
+.video-info {
+  padding: 1.3rem 1.5rem;
+}
+
+.video-tag {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--claude-orange-light);
+  margin-bottom: 0.4rem;
+}
+
+.video-title {
+  font-family: 'Tiempos Headline', serif;
+  font-size: 1.05rem;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+  line-height: 1.3;
+}
+
+.video-author {
+  font-size: 0.82rem;
+  color: rgba(245,240,232,0.45);
+}
+
+/* ── TOOLS SECTION ── */
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+@media (max-width: 700px) {
+  .tools-grid { grid-template-columns: 1fr; }
+}
+
+.tool-card {
+  border-radius: 20px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s;
+}
+
+.tool-card:hover { transform: translateY(-4px); }
+
+.tool-card.dark {
+  background: var(--warm-dark);
+  color: var(--cream);
+}
+
+.tool-card.light {
+  background: var(--sand);
+  color: var(--warm-dark);
+}
+
+.tool-card-tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--claude-orange-light);
+  margin-bottom: 0.6rem;
+}
+
+.tool-card.light .tool-card-tag { color: var(--clay); }
+
+.tool-card-title {
+  font-family: 'Tiempos Headline', serif;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  margin-bottom: 0.8rem;
+}
+
+.tool-card.light .tool-card-title { color: var(--warm-dark); }
+.tool-card.dark .tool-card-title { color: var(--cream); }
+
+.tool-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.tool-card.dark .tool-card-desc { color: rgba(245,240,232,0.6); }
+.tool-card.light .tool-card-desc { color: var(--muted); }
+
+.tool-badge {
+  display: inline-block;
+  background: rgba(217,119,66,0.15);
+  color: var(--claude-orange-light);
+  border: 1px solid rgba(217,119,66,0.3);
+  border-radius: 100px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-right: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.tool-card.light .tool-badge {
+  background: rgba(201,106,58,0.1);
+  color: var(--clay);
+  border-color: rgba(201,106,58,0.25);
+}
+
+/* ── CTA STRIP ── */
+.cta-strip {
+  background: linear-gradient(135deg, var(--claude-orange) 0%, var(--clay) 100%);
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='0.04'%3E%3Ccircle cx='20' cy='20' r='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.cta-strip-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cta-strip h2 {
+  font-family: 'Tiempos Headline', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: white;
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.02em;
+}
+
+.cta-strip p {
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.cta-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-white {
+  text-decoration: none;
+  padding: 0.85rem 2rem;
+  background: white;
+  color: var(--clay);
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-white:hover {
+  background: var(--cream);
+  transform: translateY(-2px);
+}
+
+.btn-white-outline {
+  text-decoration: none;
+  padding: 0.85rem 2rem;
+  border: 2px solid white;
+  color: white;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-white-outline:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--warm-dark);
+  padding: 2.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-logo {
+  font-family: 'Tiempos Headline', serif;
+  color: var(--cream);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.footer-logo span { color: var(--claude-orange); }
+
+footer p {
+  color: rgba(245,240,232,0.3);
+  font-size: 0.8rem;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  section { padding: 3.5rem 1.5rem; }
+  footer { padding: 2rem 1.5rem; }
+  .tools-grid { grid-template-columns: 1fr; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+
+  <nav>
+    <a class="nav-logo" href="https://claude.ai" target="_blank">Claude<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#negocio">Negocio</a></li>
+      <li><a href="#claude-code">Claude Code</a></li>
+      <li><a href="#claude-design">Claude Design</a></li>
+      <li><a href="#videos">Videos</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://claude.ai/download" target="_blank" class="btn-nav btn-outline">Descargar</a>
+      <a href="https://claude.ai" target="_blank" class="btn-nav btn-filled">Ir a Claude</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <div class="hero">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+
+```
+<p class="hero-eyebrow">Inteligencia artificial · Automatización</p>
+<h1 class="hero-title">
+  Tu negocio en<br><em>piloto automático</em><br>con Claude
+</h1>
+<p class="hero-sub">
+  Desde reportes y presentaciones hasta diseño de interfaces y código, Claude transforma la forma en que trabajas.
+</p>
+<div class="hero-actions">
+  <a href="https://claude.ai" target="_blank" class="btn-hero-primary">Empezar gratis</a>
+  <a href="https://claude.ai/download" target="_blank" class="btn-hero-secondary">Descargar app</a>
+</div>
+```
+
+  </div>
+
+  <!-- AUTOMATIZACIÓN DEL NEGOCIO -->
+
+  <section id="negocio">
+    <p class="section-label reveal">Para tu empresa</p>
+    <h2 class="section-title reveal">Automatiza tu negocio<br><em>con IA real</em></h2>
+    <p class="section-body reveal">
+      Claude no es solo un chatbot. Es un asistente que crea presentaciones en minutos, genera reportes detallados, arma archivos de Excel listos para usar y mucho más, directamente en tu flujo de trabajo.
+    </p>
+
+```
+<div class="feat-grid">
+  <div class="feat-card reveal">
+    <div class="feat-icon">📊</div>
+    <div class="feat-title">Reportes automáticos</div>
+    <div class="feat-desc">Genera reportes semanales, mensuales o de proyecto en segundos. Solo describe lo que necesitas y Claude lo redacta con estructura profesional.</div>
+  </div>
+  <div class="feat-card reveal">
+    <div class="feat-icon">📽️</div>
+    <div class="feat-title">Presentaciones en minutos</div>
+    <div class="feat-desc">De un prompt a un PowerPoint completo. Claude crea presentaciones con estructura clara, contenido relevante y un hilo narrativo sólido.</div>
+  </div>
+  <div class="feat-card reveal">
+    <div class="feat-icon">📄</div>
+    <div class="feat-title">Documentos Word listos</div>
+    <div class="feat-desc">Contratos, propuestas, manuales, correos: Claude los redacta con el tono y formato que necesitas, listos para enviar o editar.</div>
+  </div>
+  <div class="feat-card reveal">
+    <div class="feat-icon">📈</div>
+    <div class="feat-title">Excel con fórmulas</div>
+    <div class="feat-desc">Crea hojas de cálculo funcionales con fórmulas, tablas dinámicas, dashboards y lógica de negocio. Sin errores, sin tiempo perdido.</div>
+  </div>
+  <div class="feat-card reveal">
+    <div class="feat-icon">🧠</div>
+    <div class="feat-title">Análisis e investigación</div>
+    <div class="feat-desc">Analiza documentos, extrae información clave, compara datos y obtiene conclusiones accionables para tomar mejores decisiones.</div>
+  </div>
+  <div class="feat-card reveal">
+    <div class="feat-icon">✉️</div>
+    <div class="feat-title">Comunicación profesional</div>
+    <div class="feat-desc">Correos, propuestas comerciales, respuestas a clientes y mensajes internos redactados con claridad, tono apropiado y velocidad.</div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HERRAMIENTAS CLAUDE CODE & DESIGN -->
+
+  <section id="claude-code">
+    <p class="section-label reveal">Herramientas avanzadas</p>
+    <h2 class="section-title reveal"><em>Claude Code</em> &<br>Claude Design</h2>
+    <p class="section-body reveal">
+      Anthropic lleva Claude más allá del chat: dos herramientas especializadas que convierten a cualquier persona en un desarrollador o diseñador de alto nivel.
+    </p>
+
+```
+<div class="tools-grid">
+  <div class="tool-card dark reveal" id="claude-code-card">
+    <div class="tool-card-tag">Para desarrolladores</div>
+    <div class="tool-card-title">Claude Code</div>
+    <div class="tool-card-desc">
+      Agente de programación desde la terminal. Lee tu código, entiende el contexto completo del proyecto y ejecuta tareas complejas: escribe features, corrige bugs, crea tests, refactoriza y más — con comandos en lenguaje natural.
+    </div>
+    <div>
+      <span class="tool-badge">Terminal / CLI</span>
+      <span class="tool-badge">Multi-archivo</span>
+      <span class="tool-badge">Node.js</span>
+      <span class="tool-badge">Git integrado</span>
+    </div>
+  </div>
+
+  <div class="tool-card light reveal" id="claude-design-card">
+    <div class="tool-card-tag">Para diseñadores y negocios</div>
+    <div class="tool-card-title">Claude Design</div>
+    <div class="tool-card-desc">
+      Genera interfaces, componentes visuales y páginas web a partir de texto o imágenes. Convierte wireframes, screenshots o descripciones en código listo para producción — sin conocer diseño ni programación.
+    </div>
+    <div>
+      <span class="tool-badge">UI · Web · Apps</span>
+      <span class="tool-badge">Imagen a código</span>
+      <span class="tool-badge">React / HTML</span>
+      <span class="tool-badge">Nuevo ✦</span>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- VIDEOS -->
+
+  <div class="video-section" id="videos">
+    <div class="video-inner">
+      <p class="section-label reveal">Aprende de los expertos</p>
+      <h2 class="section-title reveal">Videos recomendados</h2>
+      <p class="section-body reveal">
+        Estos creadores explican en español cómo aprovechar Claude al máximo en tu negocio y proyectos.
+      </p>
+
+```
+  <div class="video-grid">
+    <!-- Video 1 -->
+    <a class="video-card reveal" href="https://m.youtube.com/watch?v=qdtaN73labI&t=1s&pp=ygULQ2xhdWRlIGNvZGU%3D" target="_blank">
+      <div class="video-thumb">
+        <div class="video-thumb-bg"></div>
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <div class="video-tag">Automatización · Negocio</div>
+        <div class="video-title">Claude en tu negocio</div>
+        <div class="video-author">Nate Gentile</div>
+      </div>
+    </a>
+
+    <!-- Video 2 -->
+    <a class="video-card reveal" href="https://m.youtube.com/watch?v=3r43cI6Rs0A&pp=ygULQ2xhdWRlIGNvZGU%3D" target="_blank">
+      <div class="video-thumb">
+        <div class="video-thumb-bg"></div>
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <div class="video-tag">Desarrollo · Código</div>
+        <div class="video-title">Claude Code explicado</div>
+        <div class="video-author">Víctor Pérez</div>
+      </div>
+    </a>
+
+    <!-- Video 3 -->
+    <a class="video-card reveal" href="https://m.youtube.com/watch?v=h0Zno8FlbuE&pp=ygUNY2xhdWRlIGRlc2lnbg%3D%3D" target="_blank">
+      <div class="video-thumb">
+        <div class="video-thumb-bg"></div>
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <div class="video-tag">Diseño · Interfaces</div>
+        <div class="video-title">Claude Design — lo nuevo</div>
+        <div class="video-author">Academia IA Lab</div>
+      </div>
+    </a>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- CTA -->
+
+  <div class="cta-strip">
+    <div class="cta-strip-inner">
+      <h2>¿Listo para automatizar?</h2>
+      <p>Empieza hoy mismo. Claude está disponible en web, móvil y escritorio — gratis para comenzar.</p>
+      <div class="cta-btns">
+        <a href="https://claude.ai" target="_blank" class="btn-white">Abrir Claude.ai</a>
+        <a href="https://claude.ai/download" target="_blank" class="btn-white-outline">Descargar para escritorio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <a class="footer-logo" href="https://claude.ai" target="_blank">Claude<span>.</span></a>
+    <p>Hecho con Claude · Anthropic 2025</p>
+  </footer>
+
+  <!-- SCROLL REVEAL -->
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
